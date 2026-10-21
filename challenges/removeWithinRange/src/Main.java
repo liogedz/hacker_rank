@@ -12,7 +12,6 @@ void main() {
 public static class Solution {
     public static int debounceTimestamps(List<Integer> timestamps,
                                          int K) {
-        // Write your code here
         if (timestamps == null) return 0;
         int fixed = 0;
         int count = 1;

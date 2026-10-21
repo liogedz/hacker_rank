@@ -2,15 +2,17 @@ public class CharSolution {
     public static boolean isAlphabeticPalindrome(String code) {
         int left = 0;
         int right = code.length() - 1;
-        while (left < right) {
-            char l = Character.toLowerCase(code.charAt(left));
-            char r = Character.toLowerCase(code.charAt(right));
+        code = code.toLowerCase();
 
-            if (!Character.isAlphabetic(l)) {
+        while (left < right) {
+            char l = code.charAt(left);
+            char r = code.charAt(right);
+
+            if (notAlphaNumeric(l)) {
                 left++;
                 continue;
             }
-            if (!Character.isAlphabetic(r)) {
+            if (notAlphaNumeric(r)) {
                 right--;
                 continue;
             }
@@ -21,5 +23,9 @@ public class CharSolution {
             right--;
         }
         return true;
+    }
+
+    public static boolean notAlphaNumeric(char c) {
+        return (c < 'a' || c > 'z') && (c < '0' || c > '9');
     }
 }

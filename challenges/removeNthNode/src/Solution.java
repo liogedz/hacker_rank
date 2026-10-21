@@ -1,5 +1,3 @@
-
-
 public class Solution {
     public static SinglyLinkedListNode removeKthNodeFromEnd(SinglyLinkedListNode head,
                                                             int k) {
@@ -10,11 +8,12 @@ public class Solution {
             if (fast == null) {
                 return head; // k > length
             }
-            fast = fast.next;
+            fast = fast.next; // "fast" will stop at left node k length from left,
+            // so "slow" will stop k nodes before right end if loop them together
         }
 
         if (fast == null) {
-            return head.next; // k == length
+            return head.next; // k == length, return list without original head
         }
 
         while (fast.next != null) {
@@ -22,9 +21,7 @@ public class Solution {
             slow = slow.next;
         }
 
-// delete node
-        slow.next = slow.next.next;
-
+        slow.next = slow.next.next; // delete node
         return head;
     }
 
